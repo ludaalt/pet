@@ -1,7 +1,6 @@
 "use client";
 
 import { ChangeEvent } from "react";
-import { TodoItemType } from "../types/types";
 import { SortType } from "../store/useTodoStore";
 
 const SORT_MODE = {
@@ -11,34 +10,11 @@ const SORT_MODE = {
 
 type SORT_MODE = (typeof SORT_MODE)[keyof typeof SORT_MODE];
 
-export const SortTodos = ({
-  todos,
-  onSort,
-}: {
-  todos: TodoItemType[];
-  onSort: (sort: SortType) => void;
-}) => {
-  const sortTodos = (todos: TodoItemType[], condition: SORT_MODE) => {
-    if (condition === SORT_MODE.NEW) {
-      return [...todos].sort(
-        (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-      );
-    } else if (condition === SORT_MODE.OLD) {
-      return [...todos].sort(
-        (a, b) =>
-          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
-      );
-    }
-
-    return todos;
-  };
-
+export const SortTodos = ({ onSort }: { onSort: (sort: SortType) => void }) => {
   const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
     const value = e.target.value;
 
     if (value === SORT_MODE.NEW || value === SORT_MODE.OLD) {
-      const sortedTodos = sortTodos(todos, value);
       onSort(value);
     }
   };

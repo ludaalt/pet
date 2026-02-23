@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { AddTodo } from "./components/AddTodo";
 import { TodoList } from "./components/TodoList";
 import { SortTodos } from "./components/SortTodos";
@@ -9,7 +10,8 @@ import { useTodos } from "./store/useTodoStore";
 export const App = () => {
   const {
     todos,
-    shownTodos,
+    filter,
+    sort,
     addTodo,
     deleteTodo,
     toggleComplete,
@@ -17,17 +19,32 @@ export const App = () => {
     setFilter,
   } = useTodos();
 
-  console.log("todos", todos);
-  console.log("shownTodos", shownTodos);
+  const shownTodos = useMemo(() => {
+    let result = [...todos];
+
+    if (filter === "completed") {
+      result = result.filter((i) => i.isCompleted);
+    } else if (filter === "not-completed") {
+      result = result.filter((i) => !i.isCompleted);
+    }
+
+    if (sort === "new") {
+      result.sort((a, b) => b.createdAt - a.createdAt);
+    } else if (sort === "old") {
+      result.sort((a, b) => a.createdAt - b.createdAt);
+    }
+
+    return result;
+  }, [todos, sort, filter]);
 
   return (
     <div className="flex flex-col gap-2.5 w-max">
       <AddTodo addNewTodo={addTodo} />
-      <SortTodos todos={todos} onSort={setSort} />
-      <ShowTodos todos={todos} onShow={setFilter} />
+      <SortTodos onSort={setSort} />
+      <ShowTodos onShow={setFilter} />
       <TodoList
-        todos={todos}
-        setTodoCompleted={(id, isCompleted) => toggleComplete(id, isCompleted)}
+        todos={shownTodos}
+        setTodoCompleted={(id) => toggleComplete(id)}
         deleteTodo={(id) => deleteTodo(id)}
       />
     </div>
