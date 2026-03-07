@@ -1,5 +1,14 @@
 "use client";
 
+import { useTheme } from "../../store/useThemeStore";
+
 export default function Settings() {
-  return <div>Theme setttings</div>;
+  const { theme, setTheme } = useTheme();
+
+  return (
+    <>
+      <button onClick={() => setTheme()}>Сменить тему</button>
+      <p>{theme === "light" ? "Светлая тема" : "Темная тема"}</p>
+    </>
+  );
 }

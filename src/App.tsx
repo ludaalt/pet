@@ -50,6 +50,8 @@ export const App = () => {
         setTodoCompleted={(id) => toggleComplete(id)}
         deleteTodo={(id) => deleteTodo(id)}
       />
+
+      <Link href="/settings">Настройки</Link>
     </div>
   );
 };
