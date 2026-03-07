@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { useShallow } from "zustand/shallow";
 
 import { TodoItemType } from "../types/types";
 
@@ -19,7 +20,7 @@ interface TodoState {
   setFilter: (filter: FilterType) => void;
 }
 
-export const useTodos = create<TodoState>()(
+export const useTodosStore = create<TodoState>()(
   persist(
     (set) => ({
       todos: [],
@@ -62,3 +63,10 @@ export const useTodos = create<TodoState>()(
     },
   ),
 );
+
+export const useTodos = () => useTodosStore();
+
+export const useCompletedTodos = () =>
+  useTodosStore(
+    useShallow((state) => state.todos.filter((i) => i.isCompleted)),
+  );

@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
+import Link from "next/link";
+
 import { AddTodo } from "./components/AddTodo";
 import { TodoList } from "./components/TodoList";
 import { SortTodos } from "./components/SortTodos";
@@ -42,6 +44,7 @@ export const App = () => {
       <AddTodo addNewTodo={addTodo} />
       <SortTodos onSort={setSort} />
       <ShowTodos onShow={setFilter} />
+      <Link href="/completed">Завершенные задачи</Link>
       <TodoList
         todos={shownTodos}
         setTodoCompleted={(id) => toggleComplete(id)}
