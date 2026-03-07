@@ -1,10 +1,10 @@
 "use client";
 
-import React from "react";
+import { memo, useCallback } from "react";
 import { TodoItemType } from "../types/types";
 import { getCurrentDate } from "../lib/getCurrentDate";
 
-export const TodoItem = ({
+export const TodoItem = memo(function TodoItem({
   todo,
   setTodoCompleted,
   deleteTodo,
@@ -12,16 +12,23 @@ export const TodoItem = ({
   todo: TodoItemType;
   setTodoCompleted: (id: number, isCompleted: boolean) => void;
   deleteTodo: (id: number) => void;
-}) => {
+}) {
+  const handleSetComplete = useCallback(
+    () => setTodoCompleted(todo.id, !todo.isCompleted),
+    [setTodoCompleted, todo.id, todo.isCompleted],
+  );
+
+  const handleDelete = useCallback(
+    () => deleteTodo(todo.id),
+    [deleteTodo, todo.id],
+  );
+
   return (
     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
       <input
         type="checkbox"
         checked={todo.isCompleted}
-        onChange={() => {
-          setTodoCompleted(todo.id, !todo.isCompleted);
-          console.log(todo);
-        }}
+        onChange={handleSetComplete}
       />
 
       <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
@@ -29,7 +36,7 @@ export const TodoItem = ({
         <p style={{ margin: 0 }}>{getCurrentDate(todo.createdAt)}</p>
       </div>
 
-      <button onClick={() => deleteTodo(todo.id)}>x</button>
+      <button onClick={handleDelete}>x</button>
     </div>
   );
-};
+});
