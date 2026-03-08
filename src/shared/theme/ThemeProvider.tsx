@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect } from "react";
-import { useTheme } from "@/store/useThemeStore";
+import { useTheme } from "@/shared/theme/useThemeStore";
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const { theme } = useTheme();

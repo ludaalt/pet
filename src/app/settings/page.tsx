@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "../../store/useThemeStore";
+import { useTheme } from "../../shared/theme/useThemeStore";
 
 export default function Settings() {
   const { theme, setTheme } = useTheme();

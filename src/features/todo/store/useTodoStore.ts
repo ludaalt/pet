@@ -64,9 +64,10 @@ export const useTodosStore = create<TodoState>()(
   ),
 );
 
-export const useTodos = () => useTodosStore();
-
 export const useCompletedTodos = () =>
   useTodosStore(
     useShallow((state) => state.todos.filter((i) => i.isCompleted)),
   );
+
+export const useToggleComplete = () =>
+  useTodosStore((state) => state.toggleComplete);

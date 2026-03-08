@@ -1,7 +1,7 @@
 "use client";
 
 import { ChangeEvent } from "react";
-import { FilterType } from "@/store/useTodoStore";
+import { FilterType } from "@/features/todo/store/useTodoStore";
 
 const SHOW_MODE = {
   ALL: "all",

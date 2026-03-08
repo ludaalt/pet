@@ -1,14 +1,9 @@
 "use client";
 
-import React from "react";
 import { TodoItem } from "./TodoItem";
 import { TodoItemType } from "../types/types";
 
-export const TodoList = (props: {
-  todos: TodoItemType[];
-  setTodoCompleted: (id: number, isCompleted: boolean) => void;
-  deleteTodo: (id: number) => void;
-}) => {
+export const TodoList = (props: { todos: TodoItemType[] }) => {
   return (
     <ul
       style={{
@@ -20,11 +15,7 @@ export const TodoList = (props: {
     >
       {props.todos.map((item: TodoItemType) => (
         <li key={item.id}>
-          <TodoItem
-            todo={item}
-            setTodoCompleted={props.setTodoCompleted}
-            deleteTodo={(id: number) => props.deleteTodo(id)}
-          />
+          <TodoItem todo={item} />
         </li>
       ))}
     </ul>
